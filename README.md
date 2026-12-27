@@ -140,7 +140,7 @@ Other scripts:
 | --- | --- |
 | `npm run build` | Compile the API to `dist/server` and the client to `dist/client`. |
 | `npm start` | Run the production build from `dist/`. |
-| `npm test` | Run the Vitest suite against an in-memory database. |
+| `npm test` | Run the Vitest suite against throwaway in-memory and temporary databases. |
 | `npm run typecheck` | Type-check server and client separately. |
 
 To run the real production shape locally:

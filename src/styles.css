@@ -1914,9 +1914,13 @@ html[data-theme='light'] .dialog-foot {
 }
 
 .prose-dream {
-  font-family: var(--font-display);
-  font-size: 1.12rem;
-  line-height: 1.82;
+  font-family: var(--font-ui);
+  font-size: 1.05rem;
+  line-height: 1.78;
+  /* Honour single line breaks the way they were typed. Markdown keeps soft
+     breaks as "\n" inside a paragraph, so pre-line turns each Enter into a
+     real line without a blank line in between. */
+  white-space: pre-line;
   color: var(--ink);
   overflow-wrap: anywhere;
 }
@@ -1938,10 +1942,10 @@ html[data-theme='light'] .dialog-foot {
 .prose-dream h3,
 .prose-dream h4 {
   margin: 1.5em 0 0.55em;
-  font-family: var(--font-display);
-  font-weight: 520;
-  letter-spacing: -0.015em;
-  line-height: 1.22;
+  font-family: var(--font-ui);
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
   color: var(--ink);
 }
 

@@ -742,8 +742,8 @@ export function DreamEditorPage() {
       ) : null}
 
       <form id="dream-form" onSubmit={handleSubmit} noValidate>
-        <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]">
-          {/* Left: the dream itself */}
+        <div className="grid gap-6">
+          {/* The dream itself — full width so there is room to write */}
           <div className="grid gap-5">
             <section className="panel grid gap-5 p-5 sm:p-6" aria-labelledby="editor-basics-title">
               <div>
@@ -1049,8 +1049,8 @@ export function DreamEditorPage() {
             </section>
           </div>
 
-          {/* Right: ratings, lucidity, sharing */}
-          <div className="grid gap-5">
+          {/* Ratings, lucidity and sharing sit below, in their own columns */}
+          <div className="grid items-start gap-5 lg:grid-cols-2">
             <section className="panel grid gap-4 p-5" aria-labelledby="editor-ratings-title">
               <div>
                 <p className="eyebrow">The aftertaste</p>
@@ -1062,7 +1062,7 @@ export function DreamEditorPage() {
                 </p>
               </div>
 
-              <div className="grid gap-x-4 gap-y-4 sm:grid-cols-2 xl:grid-cols-1 2xl:grid-cols-2">
+              <div className="grid gap-x-4 gap-y-4 sm:grid-cols-2">
                 {FIVE_SCALES.map(({ key, def }) => (
                   <ScalePicker
                     key={key}
@@ -1231,7 +1231,7 @@ export function DreamEditorPage() {
             </section>
             ) : null}
 
-            <div className="panel flex flex-wrap items-center justify-between gap-3 p-4">
+            <div className="panel flex flex-wrap items-center justify-between gap-3 p-4 lg:col-span-2">
               <span className="inline-flex items-center gap-2 text-[0.75rem] font-medium text-ink-3">
                 {draftSaved ? (
                   <>

@@ -507,7 +507,6 @@ export function InsightsPage() {
                     ['Sleep quality', averages.sleepQuality],
                     ['Dream clarity', averages.clarity],
                     ['Realism', averages.realism],
-                    ['Dream awareness', averages.awareness],
                     ['Recall', averages.recall],
                   ] as Array<[string, number | null]>
                 ).map(([label, value]) => (
@@ -773,13 +772,6 @@ export function InsightsPage() {
                       <div className="stat-value !text-[1.65rem]">{formatScale(lucid.avgControl, 2)}</div>
                       <div className="mt-1 text-[0.68rem] font-semibold text-ink-3">Avg control</div>
                     </div>
-                  </div>
-
-                  <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-[0.77rem] text-ink-3">
-                    <span>
-                      Avg awareness in lucid dreams:{' '}
-                      <strong className="font-bold text-ink">{formatScale(lucid.avgAwareness, 2)} / 5</strong>
-                    </span>
                   </div>
 
                   <div className="mt-5 border-t border-line pt-4">

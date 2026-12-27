@@ -5,7 +5,6 @@ export const CORRELATION_METRIC_ORDER: CorrelationMetric[] = [
   'sleepQuality',
   'clarity',
   'realism',
-  'awareness',
   'recall',
   'sleepHours',
   'control',
@@ -16,7 +15,6 @@ export const METRIC_LABELS: Record<CorrelationMetric, string> = {
   sleepQuality: 'Sleep quality',
   clarity: 'Dream clarity',
   realism: 'Realism',
-  awareness: 'Dream awareness',
   recall: 'Recall',
   sleepHours: 'Hours slept',
   control: 'Dream control',
@@ -27,7 +25,6 @@ export const METRIC_SHORT_LABELS: Record<CorrelationMetric, string> = {
   sleepQuality: 'Sleep',
   clarity: 'Clarity',
   realism: 'Realism',
-  awareness: 'Aware',
   recall: 'Recall',
   sleepHours: 'Hours',
   control: 'Control',
@@ -38,7 +35,6 @@ export const AXIS_SHORT_LABELS: Record<CorrelationMetric, string> = {
   sleepQuality: 'Sleep quality',
   clarity: 'Clarity',
   realism: 'Realism',
-  awareness: 'Awareness',
   recall: 'Recall',
   sleepHours: 'Sleep hours',
   control: 'Control',
@@ -72,8 +68,6 @@ export function metricAccessibleName(metric: CorrelationMetric): string {
       return 'Dream control (1–5, lucid dreams only)';
     case 'realism':
       return 'Realism (1–5)';
-    case 'awareness':
-      return 'Dream awareness (1–5)';
     case 'clarity':
       return 'Dream clarity (1–5)';
     case 'recall':

@@ -181,9 +181,7 @@ export function registerDreamRoutes(app: FastifyInstance, deps: RouteDeps): void
         lines.push(`**Date:** ${dream.dreamDate}${dream.dreamTime ? ` at ${dream.dreamTime}` : ''}  `);
         lines.push(`**Types:** ${dream.types.join(', ')}  `);
         lines.push(`**Mood:** ${dream.mood}/5 · **Sleep quality:** ${dream.sleepQuality}/5 · **Clarity:** ${dream.clarity}/5  `);
-        lines.push(
-          `**Realism:** ${dream.realism}/5 · **Dream awareness:** ${dream.awareness}/5 · **Recall:** ${dream.recall}/5  `,
-        );
+        lines.push(`**Realism:** ${dream.realism}/5 · **Recall:** ${dream.recall}/5  `);
         if (dream.sleepHours !== null) lines.push(`**Hours slept:** ${dream.sleepHours}  `);
         if (dream.lucidity !== null) {
           lines.push(

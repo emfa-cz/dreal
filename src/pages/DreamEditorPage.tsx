@@ -56,7 +56,6 @@ interface FormState {
   sleepQuality: number;
   clarity: number;
   realism: number;
-  awareness: number;
   recall: number;
   sleepHours: string;
   lucidity: number | null;
@@ -86,7 +85,6 @@ function makeDefaultForm(prefs?: Partial<Preferences>): FormState {
     sleepQuality: 3,
     clarity: 3,
     realism: 3,
-    awareness: 3,
     recall: 3,
     sleepHours: '',
     lucidity: null,
@@ -111,7 +109,6 @@ function dreamToForm(dream: DreamDetail): FormState {
     sleepQuality: dream.sleepQuality,
     clarity: dream.clarity,
     realism: dream.realism,
-    awareness: dream.awareness,
     recall: dream.recall,
     sleepHours: dream.sleepHours === null ? '' : String(dream.sleepHours),
     lucidity: dream.lucidity,
@@ -186,7 +183,6 @@ function sanitizeDraft(raw: string, base: FormState): FormState | null {
     sleepQuality: scaleValue(data.sleepQuality, base.sleepQuality),
     clarity: scaleValue(data.clarity, base.clarity),
     realism: scaleValue(data.realism, base.realism),
-    awareness: scaleValue(data.awareness, base.awareness),
     recall: scaleValue(data.recall, base.recall),
     sleepHours: typeof data.sleepHours === 'string' ? data.sleepHours.slice(0, 8) : base.sleepHours,
     lucidity: isLucid ? (nullableScale(data.lucidity, base.lucidity) ?? 3) : nullableScale(data.lucidity, base.lucidity),
@@ -204,12 +200,11 @@ function sanitizeDraft(raw: string, base: FormState): FormState | null {
   };
 }
 
-const SIX_SCALES: Array<{ key: keyof Pick<FormState, 'mood' | 'sleepQuality' | 'clarity' | 'realism' | 'awareness' | 'recall'>; def: ScaleDefinition }> = [
+const FIVE_SCALES: Array<{ key: keyof Pick<FormState, 'mood' | 'sleepQuality' | 'clarity' | 'realism' | 'recall'>; def: ScaleDefinition }> = [
   { key: 'mood', def: SCALE_DEFINITIONS.mood },
   { key: 'sleepQuality', def: SCALE_DEFINITIONS.sleepQuality },
   { key: 'clarity', def: SCALE_DEFINITIONS.clarity },
   { key: 'realism', def: SCALE_DEFINITIONS.realism },
-  { key: 'awareness', def: SCALE_DEFINITIONS.awareness },
   { key: 'recall', def: SCALE_DEFINITIONS.recall },
 ];
 
@@ -557,7 +552,6 @@ export function DreamEditorPage() {
       sleepQuality: form.sleepQuality,
       clarity: form.clarity,
       realism: form.realism,
-      awareness: form.awareness,
       recall: form.recall,
       sleepHours: form.sleepHours.trim() === '' ? null : Number(form.sleepHours),
       lucidity: lucidValue,
@@ -1055,7 +1049,7 @@ export function DreamEditorPage() {
               </div>
 
               <div className="grid gap-x-4 gap-y-4 sm:grid-cols-2 xl:grid-cols-1 2xl:grid-cols-2">
-                {SIX_SCALES.map(({ key, def }) => (
+                {FIVE_SCALES.map(({ key, def }) => (
                   <ScalePicker
                     key={key}
                     def={def}

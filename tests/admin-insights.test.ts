@@ -150,7 +150,6 @@ describe('statistics and insights', () => {
       sleepQuality: 5,
       clarity: 5,
       realism: 5,
-      awareness: 5,
       recall: 5,
       sleepHours: 8,
       lucidity: 5,
@@ -168,7 +167,6 @@ describe('statistics and insights', () => {
       sleepQuality: 4,
       clarity: 4,
       realism: 4,
-      awareness: 4,
       recall: 4,
       sleepHours: 7,
       lucidity: 4,
@@ -185,7 +183,6 @@ describe('statistics and insights', () => {
       sleepQuality: 2,
       clarity: 2,
       realism: 4,
-      awareness: 1,
       recall: 3,
       sleepHours: 5,
       dreamDate: addDaysIso(today, -2),
@@ -199,7 +196,6 @@ describe('statistics and insights', () => {
       sleepQuality: 3,
       clarity: 3,
       realism: 3,
-      awareness: 2,
       recall: 2,
       sleepHours: 6,
       dreamDate: addDaysIso(today, -10),
@@ -213,7 +209,6 @@ describe('statistics and insights', () => {
       sleepQuality: 5,
       clarity: 5,
       realism: 4,
-      awareness: 3,
       recall: 5,
       sleepHours: 9,
       dreamDate: addDaysIso(today, -40),
@@ -226,7 +221,6 @@ describe('statistics and insights', () => {
       sleepQuality: 1,
       clarity: 1,
       realism: 2,
-      awareness: 4,
       recall: 1,
       sleepHours: 4,
       lucidity: 2,
@@ -243,7 +237,6 @@ describe('statistics and insights', () => {
       sleepQuality: 1,
       clarity: 1,
       realism: 1,
-      awareness: 1,
       recall: 1,
       sleepHours: 1,
       lucidity: 1,
@@ -272,7 +265,6 @@ describe('statistics and insights', () => {
       sleepQuality: 3.5,
       clarity: 3.5,
       realism: 4,
-      awareness: 3,
       recall: 3.5,
       sleepHours: 6.5,
       lucidity: 4.5,
@@ -320,7 +312,6 @@ describe('statistics and insights', () => {
       rate: 50,
       avgLucidity: 4.5,
       avgControl: 4.5,
-      avgAwareness: 4.5,
     });
     expect(i30.lucid.topRealityChecks).toEqual([
       { name: 'Hands', count: 1 },
@@ -332,7 +323,7 @@ describe('statistics and insights', () => {
     expect(i30.heatmap[364]).toEqual({ date: today, count: 1 });
     expect(i30.heatmap.reduce((sum: number, d: any) => sum + d.count, 0)).toBe(6); // all six dreams fall within the last 365 days
 
-    expect(i30.correlations.metrics).toHaveLength(8);
+    expect(i30.correlations.metrics).toHaveLength(7);
     expect(i30.correlations.matrix.mood.sleepQuality).toMatchObject({ r: 1, n: 4 });
     expect(i30.correlations.matrix.sleepQuality.mood).toMatchObject({ r: 1, n: 4 });
     expect(i30.correlations.matrix.control.mood).toMatchObject({ r: null, n: 2 });

@@ -185,7 +185,6 @@ export function dreamPayload(overrides: Record<string, unknown> = {}): Record<st
     sleepQuality: 3,
     clarity: 3,
     realism: 3,
-    awareness: 2,
     recall: 3,
     sleepHours: 7,
     lucidity: null,

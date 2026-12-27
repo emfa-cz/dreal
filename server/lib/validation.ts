@@ -205,7 +205,6 @@ const dreamBaseSchema = z.object({
   sleepQuality: scaleSchema('Sleep quality'),
   clarity: scaleSchema('Dream clarity'),
   realism: scaleSchema('Realism'),
-  awareness: scaleSchema('Dream awareness'),
   recall: scaleSchema('Recall'),
   sleepHours: z
     .number({ error: 'Hours slept must be a number.' })

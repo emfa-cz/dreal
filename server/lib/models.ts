@@ -67,7 +67,6 @@ export interface DreamRow {
   sleep_quality: number;
   clarity: number;
   realism: number;
-  awareness: number;
   recall: number;
   sleep_hours: number | null;
   lucidity: number | null;
@@ -119,7 +118,6 @@ export interface DreamListItemDto {
   sleepQuality: number;
   clarity: number;
   realism: number;
-  awareness: number;
   recall: number;
   sleepHours: number | null;
   lucidity: number | null;

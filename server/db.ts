@@ -142,6 +142,11 @@ const MIGRATIONS: string[] = [
   CREATE INDEX idx_login_failures_username ON login_failures(username, created_at);
   CREATE INDEX idx_login_failures_ip ON login_failures(ip, created_at);
   `,
+  `
+  -- 1.2.0 removes the redundant "dream awareness" rating. Lucidity already
+  -- captures how aware you were, and it only applies to lucid dreams.
+  ALTER TABLE dreams DROP COLUMN awareness;
+  `,
 ];
 
 export class DrealDb {

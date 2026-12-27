@@ -676,7 +676,6 @@ export function DreamDetailPage() {
               <MetricRow label="Sleep quality" value={dream.sleepQuality} def={SCALE_DEFINITIONS.sleepQuality} />
               <MetricRow label="Dream clarity" value={dream.clarity} def={SCALE_DEFINITIONS.clarity} />
               <MetricRow label="Realism" value={dream.realism} def={SCALE_DEFINITIONS.realism} />
-              <MetricRow label="Dream awareness" value={dream.awareness} def={SCALE_DEFINITIONS.awareness} />
               <MetricRow label="Recall" value={dream.recall} def={SCALE_DEFINITIONS.recall} />
             </div>
             {dream.sleepHours !== null ? (

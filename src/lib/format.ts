@@ -259,13 +259,6 @@ export const SCALE_DEFINITIONS = {
     high: 'Lifelike',
     values: ['Dreamlike', 'Loose', 'Blended', 'Realistic', 'Lifelike'],
   },
-  awareness: {
-    key: 'awareness',
-    label: 'Dream awareness',
-    low: 'Lost in it',
-    high: 'Fully aware',
-    values: ['Lost in it', 'Fleeting', 'Present', 'Aware', 'Fully aware'],
-  },
   recall: {
     key: 'recall',
     label: 'Recall',

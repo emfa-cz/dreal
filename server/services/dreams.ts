@@ -52,7 +52,6 @@ interface DreamListRow {
   sleep_quality: number;
   clarity: number;
   realism: number;
-  awareness: number;
   recall: number;
   sleep_hours: number | null;
   lucidity: number | null;
@@ -208,10 +207,10 @@ export function createDream(db: DrealDb, userId: string, input: DreamInput): Dre
     db.run(
       `INSERT INTO dreams (
          id, user_id, title, content, word_count, dream_date, dream_time,
-         mood, sleep_quality, clarity, realism, awareness, recall, sleep_hours,
+         mood, sleep_quality, clarity, realism, recall, sleep_hours,
          lucidity, control, reality_check, favorite, visibility, allow_comments,
          created_at, updated_at
-       ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+       ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       id,
       userId,
       input.title,
@@ -223,7 +222,6 @@ export function createDream(db: DrealDb, userId: string, input: DreamInput): Dre
       input.sleepQuality,
       input.clarity,
       input.realism,
-      input.awareness,
       input.recall,
       input.sleepHours ?? null,
       isLucid ? (input.lucidity ?? 3) : null,
@@ -255,7 +253,7 @@ export function updateDream(db: DrealDb, userId: string, dreamId: string, input:
     db.run(
       `UPDATE dreams SET
          title = ?, content = ?, word_count = ?, dream_date = ?, dream_time = ?,
-         mood = ?, sleep_quality = ?, clarity = ?, realism = ?, awareness = ?, recall = ?, sleep_hours = ?,
+         mood = ?, sleep_quality = ?, clarity = ?, realism = ?, recall = ?, sleep_hours = ?,
          lucidity = ?, control = ?, reality_check = ?, favorite = ?, visibility = ?, allow_comments = ?,
          updated_at = ?
        WHERE id = ? AND user_id = ?`,
@@ -268,7 +266,6 @@ export function updateDream(db: DrealDb, userId: string, dreamId: string, input:
       input.sleepQuality,
       input.clarity,
       input.realism,
-      input.awareness,
       input.recall,
       input.sleepHours ?? null,
       isLucid ? (input.lucidity ?? 3) : null,
@@ -436,7 +433,7 @@ export function listDreams(
   const sortSql = scope === 'shared' && filters.sort !== 'old' ? SORT_SQL.new : SORT_SQL[filters.sort];
   const rows = db.all<DreamListRow>(
     `SELECT d.id, d.user_id, d.title, substr(d.content, 1, 2400) AS content_preview, d.word_count,
-            d.dream_date, d.dream_time, d.mood, d.sleep_quality, d.clarity, d.realism, d.awareness,
+            d.dream_date, d.dream_time, d.mood, d.sleep_quality, d.clarity, d.realism,
             d.recall, d.sleep_hours, d.lucidity, d.control, d.reality_check, d.favorite, d.visibility,
             d.allow_comments, d.created_at, d.updated_at,
             u.id AS owner_id, u.username AS owner_username, u.display_name AS owner_display_name,
@@ -495,7 +492,6 @@ export function listDreams(
     sleepQuality: Number(row.sleep_quality),
     clarity: Number(row.clarity),
     realism: Number(row.realism),
-    awareness: Number(row.awareness),
     recall: Number(row.recall),
     sleepHours: row.sleep_hours === null ? null : Number(row.sleep_hours),
     lucidity: row.lucidity === null ? null : Number(row.lucidity),
@@ -591,7 +587,6 @@ export function getDreamDetail(db: DrealDb, dreamId: string, viewerId: string): 
     sleepQuality: Number(row.sleep_quality),
     clarity: Number(row.clarity),
     realism: Number(row.realism),
-    awareness: Number(row.awareness),
     recall: Number(row.recall),
     sleepHours: row.sleep_hours === null ? null : Number(row.sleep_hours),
     lucidity: row.lucidity === null ? null : Number(row.lucidity),

@@ -11,7 +11,6 @@ export const CORRELATION_METRICS = [
   'sleepQuality',
   'clarity',
   'realism',
-  'awareness',
   'recall',
   'sleepHours',
   'control',
@@ -29,7 +28,6 @@ export interface InsightDream {
   sleepQuality: number;
   clarity: number;
   realism: number;
-  awareness: number;
   recall: number;
   sleepHours: number | null;
   lucidity: number | null;
@@ -49,7 +47,6 @@ interface InsightDreamRow {
   sleep_quality: number;
   clarity: number;
   realism: number;
-  awareness: number;
   recall: number;
   sleep_hours: number | null;
   lucidity: number | null;
@@ -62,7 +59,7 @@ interface InsightDreamRow {
 
 export function loadInsightDreams(db: DrealDb, userId: string): InsightDream[] {
   const rows = db.all<InsightDreamRow>(
-    `SELECT id, title, dream_date, dream_time, mood, sleep_quality, clarity, realism, awareness,
+    `SELECT id, title, dream_date, dream_time, mood, sleep_quality, clarity, realism,
             recall, sleep_hours, lucidity, control, reality_check, favorite, word_count, created_at
      FROM dreams
      WHERE user_id = ?
@@ -108,7 +105,6 @@ export function loadInsightDreams(db: DrealDb, userId: string): InsightDream[] {
     sleepQuality: Number(row.sleep_quality),
     clarity: Number(row.clarity),
     realism: Number(row.realism),
-    awareness: Number(row.awareness),
     recall: Number(row.recall),
     sleepHours: row.sleep_hours === null ? null : Number(row.sleep_hours),
     lucidity: row.lucidity === null ? null : Number(row.lucidity),
@@ -306,8 +302,6 @@ function metricValue(dream: InsightDream, metric: CorrelationMetric): number | n
       return dream.clarity;
     case 'realism':
       return dream.realism;
-    case 'awareness':
-      return dream.awareness;
     case 'recall':
       return dream.recall;
     case 'sleepHours':
@@ -448,7 +442,6 @@ export function computeInsights(dreams: InsightDream[], range: InsightRange, tod
     sleepQuality: average(filtered.map((dream) => dream.sleepQuality)),
     clarity: average(filtered.map((dream) => dream.clarity)),
     realism: average(filtered.map((dream) => dream.realism)),
-    awareness: average(filtered.map((dream) => dream.awareness)),
     recall: average(filtered.map((dream) => dream.recall)),
     sleepHours: average(filtered.map((dream) => dream.sleepHours)),
     lucidity: average(lucidDreams.map((dream) => dream.lucidity)),
@@ -566,7 +559,6 @@ export function computeInsights(dreams: InsightDream[], range: InsightRange, tod
     sleepQuality: dream.sleepQuality,
     clarity: dream.clarity,
     realism: dream.realism,
-    awareness: dream.awareness,
     recall: dream.recall,
     sleepHours: dream.sleepHours,
     control: dream.control,
@@ -591,7 +583,6 @@ export function computeInsights(dreams: InsightDream[], range: InsightRange, tod
       rate: summary.lucidRate,
       avgLucidity: averageValues.lucidity,
       avgControl: averageValues.control,
-      avgAwareness: average(lucidDreams.map((dream) => dream.awareness)),
       topRealityChecks: realityChecks.slice(0, 5),
     },
     realityChecks,

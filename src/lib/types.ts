@@ -21,7 +21,6 @@ export type CorrelationMetric =
   | 'sleepQuality'
   | 'clarity'
   | 'realism'
-  | 'awareness'
   | 'recall'
   | 'sleepHours'
   | 'control';
@@ -85,7 +84,6 @@ export interface DreamBase {
   sleepQuality: number;
   clarity: number;
   realism: number;
-  awareness: number;
   recall: number;
   sleepHours: number | null;
   lucidity: number | null;
@@ -134,7 +132,6 @@ export interface DreamPayload {
   sleepQuality: number;
   clarity: number;
   realism: number;
-  awareness: number;
   recall: number;
   sleepHours: number | null;
   lucidity: number | null;
@@ -193,7 +190,6 @@ export interface ScatterPoint {
   sleepQuality: number;
   clarity: number;
   realism: number;
-  awareness: number;
   recall: number;
   sleepHours: number | null;
   control: number | null;
@@ -220,7 +216,6 @@ export interface Insights {
     sleepQuality: number | null;
     clarity: number | null;
     realism: number | null;
-    awareness: number | null;
     recall: number | null;
     sleepHours: number | null;
     lucidity: number | null;
@@ -244,7 +239,6 @@ export interface Insights {
     rate: number;
     avgLucidity: number | null;
     avgControl: number | null;
-    avgAwareness: number | null;
     topRealityChecks: Array<{ name: string; count: number }>;
   };
   realityChecks: Array<{ name: string; count: number }>;

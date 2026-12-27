@@ -11,12 +11,12 @@ function ThemePreview({ mode, accentSwatch }: { mode: ThemeMode; accentSwatch: s
   const light = mode === 'light';
   const background =
     mode === 'system'
-      ? 'linear-gradient(105deg, #0b1222 0%, #0b1222 48%, #f2f4f9 52%, #f2f4f9 100%)'
+      ? 'linear-gradient(105deg, #0f1115 0%, #0f1115 48%, #f6f7f9 52%, #f6f7f9 100%)'
       : dark
-        ? 'linear-gradient(160deg, #101a30 0%, #080d19 100%)'
-        : 'linear-gradient(160deg, #ffffff 0%, #eef1f8 100%)';
-  const border = dark ? '#24304a' : light ? '#d6dcea' : 'transparent';
-  const lineA = dark ? '#33405f' : light ? '#c3cde2' : '#9aa6be';
+        ? '#17191e'
+        : '#f1f3f6';
+  const border = dark ? '#2a2d31' : light ? '#e2e5ea' : 'transparent';
+  const lineA = dark ? '#3a3e45' : light ? '#cfd3da' : '#8b9096';
 
   return (
     <span
@@ -134,8 +134,8 @@ export function AppearanceTab() {
               Choose your atmosphere
             </h2>
             <p className="mt-1.5 text-[0.83rem] leading-relaxed text-ink-3">
-              Dreal opens in a deep midnight navy by default. Pick a lighter paper-like daylight mode
-              or let it follow your device’s setting.
+              Dreal opens in a calm dark theme by default. Switch to the light theme, or let it follow
+              your device’s setting.
             </p>
           </div>
           <span className="badge">
@@ -191,7 +191,7 @@ export function AppearanceTab() {
       <section className="panel p-5 sm:p-6" aria-labelledby="appearance-accent-title">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="max-w-xl">
-            <p className="eyebrow">Constellation colour</p>
+            <p className="eyebrow">Accent colour</p>
             <h2 id="appearance-accent-title" className="settings-section-title mt-1">
               Pick your accent
             </h2>

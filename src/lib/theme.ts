@@ -21,7 +21,7 @@ export const THEME_MODE_OPTIONS: Array<{
   label: string;
   blurb: string;
 }> = [
-  { id: 'dark', label: 'Night', blurb: 'Deep navy surfaces, easy on late-night eyes.' },
+  { id: 'dark', label: 'Night', blurb: 'Calm, neutral dark surfaces for late-night writing.' },
   { id: 'light', label: 'Daylight', blurb: 'Bright paper-and-ink surfaces.' },
   { id: 'system', label: 'Follow system', blurb: 'Switch automatically with your device.' },
 ];
@@ -46,7 +46,7 @@ export function applyAppearance(mode: ThemeMode, accent: Accent): 'dark' | 'ligh
   root.style.colorScheme = resolved;
   const themeMeta = document.querySelector('meta[name="theme-color"]');
   if (themeMeta) {
-    themeMeta.setAttribute('content', resolved === 'light' ? '#f1f4fa' : '#070c18');
+    themeMeta.setAttribute('content', resolved === 'light' ? '#f6f7f9' : '#0f1115');
   }
   return resolved;
 }

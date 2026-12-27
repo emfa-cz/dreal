@@ -19,12 +19,8 @@ function BootScreen() {
   return (
     <div className="grid min-h-dvh place-items-center px-6" role="status" aria-live="polite">
       <div className="flex flex-col items-center gap-5 text-center">
-        <div className="relative grid h-[72px] w-[72px] place-items-center rounded-[24px] border border-accent/25 bg-surface shadow-[var(--shadow-md)]">
-          <span
-            className="absolute inset-0 rounded-[24px] bg-accent/10 blur-xl"
-            aria-hidden="true"
-          />
-          <MoonGlyph size={34} className="relative text-accent" />
+        <div className="grid h-[72px] w-[72px] place-items-center rounded-[18px] border border-line bg-surface-2">
+          <MoonGlyph size={34} className="text-accent" />
         </div>
         <div>
           <div className="display text-[2.1rem] leading-none text-ink">Dreal</div>

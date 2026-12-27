@@ -16,7 +16,7 @@ export function NotFoundPage() {
         >
           404
         </span>
-        <span className="absolute grid h-16 w-16 place-items-center rounded-2xl border border-accent/30 bg-surface text-accent shadow-[var(--shadow-md)]">
+        <span className="absolute grid h-16 w-16 place-items-center rounded-2xl border border-line bg-surface-2 text-accent">
           <Compass size={28} strokeWidth={1.6} aria-hidden="true" />
         </span>
       </div>

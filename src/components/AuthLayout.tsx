@@ -42,7 +42,7 @@ export function AuthLayout({ eyebrow, title, description, children, footer }: Au
         </Link>
 
         <div className="auth-stage-content">
-          <p className="eyebrow mb-4 !text-[#8fb6ff]">A quiet place for loud dreams</p>
+          <p className="eyebrow mb-4 !text-accent">A quiet place for loud dreams</p>
           <h1 className="auth-stage-quote">
             Keep the worlds you visit <em>after midnight.</em>
           </h1>

@@ -63,22 +63,11 @@ export function ConstellationArt() {
       focusable="false"
     >
       <defs>
-        <radialGradient id="auth-glow-a" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#6fa8ff" stopOpacity="0.28" />
-          <stop offset="100%" stopColor="#6fa8ff" stopOpacity="0" />
-        </radialGradient>
-        <radialGradient id="auth-glow-b" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#4fdaca" stopOpacity="0.14" />
-          <stop offset="100%" stopColor="#4fdaca" stopOpacity="0" />
-        </radialGradient>
         <linearGradient id="auth-orbit" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#9ac4ff" stopOpacity="0.22" />
-          <stop offset="100%" stopColor="#9ac4ff" stopOpacity="0.02" />
+          <stop offset="0%" stopColor="#ffffff" stopOpacity="0.16" />
+          <stop offset="100%" stopColor="#ffffff" stopOpacity="0.02" />
         </linearGradient>
       </defs>
-
-      <circle cx="668" cy="634" r="330" fill="url(#auth-glow-a)" />
-      <circle cx="90" cy="790" r="300" fill="url(#auth-glow-b)" />
 
       {/* Distant orbits of a quiet observatory */}
       <g fill="none" stroke="url(#auth-orbit)">
@@ -90,18 +79,18 @@ export function ConstellationArt() {
 
       {/* A moon low on the horizon */}
       <g transform="translate(606 586)">
-        <circle r="64" fill="#0e2044" stroke="#7aa9ff" strokeOpacity="0.28" />
+        <circle r="64" fill="#17191e" stroke="#ffffff" strokeOpacity="0.22" />
         <path
           d="M28 12a56 56 0 1 0 26 78 47 47 0 0 1-26-78Z"
-          fill="#b9d4ff"
+          fill="#e7e9ec"
           fillOpacity="0.9"
         />
-        <circle cx="30" cy="-30" r="2.4" fill="#d8e8ff" fillOpacity="0.85" />
-        <circle cx="50" cy="6" r="1.4" fill="#d8e8ff" fillOpacity="0.6" />
+        <circle cx="30" cy="-30" r="2.4" fill="#ffffff" fillOpacity="0.85" />
+        <circle cx="50" cy="6" r="1.4" fill="#ffffff" fillOpacity="0.6" />
       </g>
 
       {/* Constellations */}
-      <g fill="none" stroke="#a9c9ff" strokeWidth="0.8" strokeOpacity="0.24">
+      <g fill="none" stroke="#ffffff" strokeWidth="0.8" strokeOpacity="0.18">
         <polyline points={constellationA.map(([x, y]) => `${x},${y}`).join(' ')} />
         <polyline points={constellationB.map(([x, y]) => `${x},${y}`).join(' ')} />
       </g>
@@ -109,12 +98,12 @@ export function ConstellationArt() {
       {/* Star field */}
       <g>
         {stars.map(([x, y, r, opacity], index) => (
-          <circle key={index} cx={x} cy={y} r={r} fill="#dbe9ff" fillOpacity={opacity} />
+          <circle key={index} cx={x} cy={y} r={r} fill="#ffffff" fillOpacity={opacity} />
         ))}
       </g>
 
       {/* A few bright sparkles */}
-      <g stroke="#e6f0ff" strokeWidth="1" strokeLinecap="round" strokeOpacity="0.6">
+      <g stroke="#ffffff" strokeWidth="1" strokeLinecap="round" strokeOpacity="0.5">
         <path d="M330 96v12M324 102h12" />
         <path d="M712 196v10M707 201h10" />
         <path d="M140 588v10M135 593h10" />

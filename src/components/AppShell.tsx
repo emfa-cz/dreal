@@ -44,29 +44,33 @@ const NAV_GROUPS: Array<{ label: string; items: NavItem[] }> = [
   },
 ];
 
-function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
+function SidebarNav({ onNavigate, multiUser = true }: { onNavigate?: () => void; multiUser?: boolean }) {
   return (
     <nav className="flex flex-col gap-6" aria-label="Main navigation">
-      {NAV_GROUPS.map((group) => (
-        <div key={group.label} className="nav-group">
-          <div className="nav-label">{group.label}</div>
-          {group.items.map((item) => {
-            const Icon = item.icon;
-            return (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                end={item.end}
-                onClick={onNavigate}
-                className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
-              >
-                <Icon size={17} strokeWidth={1.9} aria-hidden="true" />
-                <span>{item.label}</span>
-              </NavLink>
-            );
-          })}
-        </div>
-      ))}
+      {NAV_GROUPS.map((group) => {
+        const items = multiUser ? group.items : group.items.filter((item) => item.to !== '/shared');
+        if (items.length === 0) return null;
+        return (
+          <div key={group.label} className="nav-group">
+            <div className="nav-label">{group.label}</div>
+            {items.map((item) => {
+              const Icon = item.icon;
+              return (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  end={item.end}
+                  onClick={onNavigate}
+                  className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
+                >
+                  <Icon size={17} strokeWidth={1.9} aria-hidden="true" />
+                  <span>{item.label}</span>
+                </NavLink>
+              );
+            })}
+          </div>
+        );
+      })}
     </nav>
   );
 }
@@ -126,6 +130,8 @@ function UserPanel({ compact = false, onNavigate }: { compact?: boolean; onNavig
 export function AppShell() {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const location = useLocation();
+  const { meta } = useAuth();
+  const multiUser = meta?.multiUser ?? false;
 
   const closeDrawer = useCallback(() => setDrawerOpen(false), []);
 
@@ -160,13 +166,15 @@ export function AppShell() {
         </Link>
 
         <div className="mt-6 flex-1 overflow-y-auto">
-          <SidebarNav />
+          <SidebarNav multiUser={multiUser} />
         </div>
 
         <div className="mt-4 flex flex-col gap-2.5">
           <p className="flex items-start gap-1.5 px-1.5 text-[0.67rem] leading-relaxed text-ink-4">
             <Lock size={11} className="mt-0.5 shrink-0" aria-hidden="true" />
-            Private by default. Shared on your terms.
+            {multiUser
+              ? 'Private by default. Shared on your terms.'
+              : 'Everything stays on this device.'}
           </p>
           <UserPanel />
         </div>
@@ -213,7 +221,7 @@ export function AppShell() {
               New dream
             </Link>
             <div className="mt-6 flex-1 overflow-y-auto">
-              <SidebarNav onNavigate={closeDrawer} />
+              <SidebarNav onNavigate={closeDrawer} multiUser={multiUser} />
             </div>
             <div className="mt-4">
               <UserPanel compact onNavigate={closeDrawer} />

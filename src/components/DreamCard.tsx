@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { CalendarDays, Heart, MessageCircle, Star } from 'lucide-react';
+import { useAuth } from '../contexts/AuthContext';
 import { cn, formatMediumDate } from '../lib/format';
 import { VISIBILITY_META } from '../lib/dreamMeta';
 import type { DreamListItem } from '../lib/types';
@@ -22,6 +23,8 @@ export function DreamCard({
   onSelectTag,
   favoriteBusy = false,
 }: DreamCardProps) {
+  const { meta } = useAuth();
+  const multiUser = meta?.multiUser ?? false;
   const visibility = VISIBILITY_META[dream.visibility];
   const VisibilityIcon = visibility.icon;
 
@@ -122,14 +125,18 @@ export function DreamCard({
               <DotScale value={dream.mood} label="Mood" />
               <span className="font-semibold text-ink-3">Mood</span>
             </span>
-            <span className="inline-flex items-center gap-1" title="Comments">
-              <MessageCircle size={12} aria-hidden="true" />
-              {dream.commentCount}
-            </span>
-            <span className="inline-flex items-center gap-1" title="Reactions">
-              <Heart size={12} aria-hidden="true" />
-              {dream.reactionCount}
-            </span>
+            {multiUser ? (
+              <>
+                <span className="inline-flex items-center gap-1" title="Comments">
+                  <MessageCircle size={12} aria-hidden="true" />
+                  {dream.commentCount}
+                </span>
+                <span className="inline-flex items-center gap-1" title="Reactions">
+                  <Heart size={12} aria-hidden="true" />
+                  {dream.reactionCount}
+                </span>
+              </>
+            ) : null}
           </div>
 
           {variant === 'own' ? (

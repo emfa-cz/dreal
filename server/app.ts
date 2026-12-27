@@ -133,10 +133,14 @@ export async function buildApp(options: BuildAppOptions): Promise<FastifyInstanc
 
   app.get('/api/meta', async () => {
     const row = db.get<{ count: number }>('SELECT COUNT(*) AS count FROM users');
+    const userCount = Number(row?.count ?? 0);
     return {
       name: APP_NAME,
       version: APP_VERSION,
-      initialized: Number(row?.count ?? 0) > 0,
+      initialized: userCount > 0,
+      // When only one account exists, the client hides the sharing surfaces
+      // that only make sense with other people around.
+      multiUser: userCount > 1,
       registration: 'invite-only',
     };
   });

@@ -288,5 +288,6 @@ export interface Meta {
   name: string;
   version: string;
   initialized: boolean;
+  multiUser: boolean;
   registration: string;
 }

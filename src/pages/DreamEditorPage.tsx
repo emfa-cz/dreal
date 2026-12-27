@@ -307,7 +307,8 @@ export function DreamEditorPage() {
   const isNew = !id;
   useDocumentTitle(isNew ? 'New dream' : 'Edit dream');
 
-  const { user } = useAuth();
+  const { user, meta } = useAuth();
+  const multiUser = meta?.multiUser ?? false;
   const { toast } = useToast();
   const navigate = useNavigate();
 
@@ -1202,6 +1203,7 @@ export function DreamEditorPage() {
               </div>
             )}
 
+            {multiUser ? (
             <section className="panel grid gap-4 p-5" aria-labelledby="editor-sharing-title">
               <div>
                 <p className="eyebrow">Privacy</p>
@@ -1227,6 +1229,7 @@ export function DreamEditorPage() {
                 error={selectedShareError}
               />
             </section>
+            ) : null}
 
             <div className="panel flex flex-wrap items-center justify-between gap-3 p-4">
               <span className="inline-flex items-center gap-2 text-[0.75rem] font-medium text-ink-3">

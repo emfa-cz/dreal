@@ -68,7 +68,8 @@ function OverviewSkeleton() {
 
 export function OverviewPage() {
   useDocumentTitle(null);
-  const { user } = useAuth();
+  const { user, meta } = useAuth();
+  const multiUser = meta?.multiUser ?? false;
   const [data, setData] = useState<OverviewData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -338,48 +339,50 @@ export function OverviewPage() {
             )}
           </section>
 
-          <section className="panel overflow-hidden" aria-label="Dreams shared with you">
-            <div className="flex items-center justify-between gap-3 border-b border-line px-5 py-3.5">
-              <div className="flex items-center gap-2">
-                <span className="grid h-7 w-7 place-items-center rounded-lg border border-line bg-surface-2 text-ink-2">
-                  <Users size={14} aria-hidden="true" />
-                </span>
-                <h2 className="text-[0.86rem] font-bold text-ink">Shared with you</h2>
+          {multiUser ? (
+            <section className="panel overflow-hidden" aria-label="Dreams shared with you">
+              <div className="flex items-center justify-between gap-3 border-b border-line px-5 py-3.5">
+                <div className="flex items-center gap-2">
+                  <span className="grid h-7 w-7 place-items-center rounded-lg border border-line bg-surface-2 text-ink-2">
+                    <Users size={14} aria-hidden="true" />
+                  </span>
+                  <h2 className="text-[0.86rem] font-bold text-ink">Shared with you</h2>
+                </div>
+                {shared.total > 0 ? (
+                  <Link to="/shared" className="link text-[0.76rem]">
+                    See all
+                  </Link>
+                ) : null}
               </div>
-              {shared.total > 0 ? (
-                <Link to="/shared" className="link text-[0.76rem]">
-                  See all
-                </Link>
-              ) : null}
-            </div>
-            {shared.items.length === 0 ? (
-              <p className="px-5 py-4 text-[0.82rem] leading-relaxed text-ink-3">
-                When someone shares a dream with you, it will appear here.
-              </p>
-            ) : (
-              <ul className="divide-y divide-line">
-                {shared.items.map((dream) => (
-                  <li key={dream.id}>
-                    <Link
-                      to={`/journal/${dream.id}`}
-                      className="group flex items-center gap-3 px-5 py-3 transition-colors hover:bg-surface-2"
-                    >
-                      <Avatar name={dream.owner.displayName} size="sm" />
-                      <span className="min-w-0 flex-1">
-                        <span className="block truncate text-[0.83rem] font-bold text-ink transition-colors group-hover:text-accent">
-                          {dream.title}
+              {shared.items.length === 0 ? (
+                <p className="px-5 py-4 text-[0.82rem] leading-relaxed text-ink-3">
+                  When someone shares a dream with you, it will appear here.
+                </p>
+              ) : (
+                <ul className="divide-y divide-line">
+                  {shared.items.map((dream) => (
+                    <li key={dream.id}>
+                      <Link
+                        to={`/journal/${dream.id}`}
+                        className="group flex items-center gap-3 px-5 py-3 transition-colors hover:bg-surface-2"
+                      >
+                        <Avatar name={dream.owner.displayName} size="sm" />
+                        <span className="min-w-0 flex-1">
+                          <span className="block truncate text-[0.83rem] font-bold text-ink transition-colors group-hover:text-accent">
+                            {dream.title}
+                          </span>
+                          <span className="mt-0.5 block truncate text-[0.71rem] text-ink-3">
+                            {dream.owner.displayName} · {partsLabel(dream.dreamDate)}
+                          </span>
                         </span>
-                        <span className="mt-0.5 block truncate text-[0.71rem] text-ink-3">
-                          {dream.owner.displayName} · {partsLabel(dream.dreamDate)}
-                        </span>
-                      </span>
-                      <ArrowRight size={14} className="shrink-0 text-ink-4" aria-hidden="true" />
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </section>
+                        <ArrowRight size={14} className="shrink-0 text-ink-4" aria-hidden="true" />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
+          ) : null}
         </div>
       </div>
     </div>

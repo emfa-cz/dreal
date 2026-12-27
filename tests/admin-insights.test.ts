@@ -33,6 +33,9 @@ describe('administration', () => {
     const { agent: bob, user: bobUser } = await inviteAndRegister(app, alice, 'bob', 'Bob');
     const { agent: carol, user: carolUser } = await inviteAndRegister(app, alice, 'carol', 'Carol', USER_PASSWORD, 'admin');
 
+    // Instance metadata flips to multi-user once more than one account exists.
+    expect((await alice.get('/api/meta')).json.multiUser).toBe(true);
+
     // Members are blocked from every admin endpoint.
     expect((await bob.get('/api/admin/users')).statusCode).toBe(403);
     expect((await bob.get('/api/admin/invites')).statusCode).toBe(403);

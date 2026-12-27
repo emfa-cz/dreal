@@ -35,7 +35,12 @@ describe('first-run setup', () => {
 
     const metaBefore = await app.inject({ method: 'GET', url: '/api/meta' });
     expect(metaBefore.statusCode).toBe(200);
-    expect(metaBefore.json()).toMatchObject({ name: 'Dreal', initialized: false, registration: 'invite-only' });
+    expect(metaBefore.json()).toMatchObject({
+      name: 'Dreal',
+      initialized: false,
+      multiUser: false,
+      registration: 'invite-only',
+    });
 
     const unauth = await app.inject({ method: 'GET', url: '/api/dreams' });
     expect(unauth.statusCode).toBe(401);
@@ -80,7 +85,7 @@ describe('first-run setup', () => {
     expect(JSON.stringify(setup.json)).not.toContain('password_hash');
 
     const metaAfter = await app.inject({ method: 'GET', url: '/api/meta' });
-    expect(metaAfter.json().initialized).toBe(true);
+    expect(metaAfter.json()).toMatchObject({ initialized: true, multiUser: false });
 
     const second = await new Agent(app).post('/api/auth/setup', {
       username: 'mallory',

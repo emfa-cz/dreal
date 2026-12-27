@@ -17,6 +17,7 @@ import {
   Trash2,
   Users,
 } from 'lucide-react';
+import { useAuth } from '../contexts/AuthContext';
 import { useToast } from '../contexts/ToastContext';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { api, ApiError, errorMessage } from '../lib/api';
@@ -103,6 +104,8 @@ function MetricRow({
 export function DreamDetailPage() {
   const { id } = useParams<{ id: string }>();
   const { toast } = useToast();
+  const { meta } = useAuth();
+  const multiUser = meta?.multiUser ?? false;
   const navigate = useNavigate();
   const commentInputRef = useRef<HTMLTextAreaElement | null>(null);
 
@@ -393,10 +396,12 @@ export function DreamDetailPage() {
                 <Pencil size={15} aria-hidden="true" />
                 Edit
               </Link>
-              <button type="button" className="btn btn-primary" onClick={() => setShareOpen(true)}>
-                <Share2 size={15} aria-hidden="true" />
-                Share
-              </button>
+              {multiUser ? (
+                <button type="button" className="btn btn-primary" onClick={() => setShareOpen(true)}>
+                  <Share2 size={15} aria-hidden="true" />
+                  Share
+                </button>
+              ) : null}
               <button
                 type="button"
                 className="btn btn-danger btn-icon btn-lg"
@@ -438,6 +443,7 @@ export function DreamDetailPage() {
             )}
           </article>
 
+          {multiUser ? (
           <section className="panel overflow-hidden" aria-labelledby="social-title">
             <div className="border-b border-line px-5 py-4 sm:px-6">
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -660,6 +666,7 @@ export function DreamDetailPage() {
               </div>
             </div>
           </section>
+          ) : null}
         </div>
 
         {/* Sidebar */}
@@ -720,6 +727,7 @@ export function DreamDetailPage() {
             </section>
           ) : null}
 
+          {multiUser ? (
           <section className="panel p-5">
             <h2 className="mb-3 text-[0.86rem] font-bold text-ink">
               {dream.isOwner ? 'Sharing' : 'Access'}
@@ -767,6 +775,7 @@ export function DreamDetailPage() {
               </button>
             ) : null}
           </section>
+          ) : null}
 
           <section className="panel p-5">
             <h2 className="mb-3 text-[0.86rem] font-bold text-ink">Entry details</h2>
@@ -805,7 +814,7 @@ export function DreamDetailPage() {
         </aside>
       </div>
 
-      {dream.isOwner ? (
+      {dream.isOwner && multiUser ? (
         <ShareDialog
           open={shareOpen}
           dream={dream}

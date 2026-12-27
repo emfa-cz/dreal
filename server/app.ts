@@ -205,7 +205,10 @@ export async function buildApp(options: BuildAppOptions): Promise<FastifyInstanc
     await app.register(fastifyStatic, {
       root: clientDir,
       prefix: '/',
-      wildcard: false,
+      // Serve from disk on every request so a fresh `npm run build` is picked up
+      // without restarting the server. Missing files fall through to the SPA
+      // fallback below via reply.callNotFound().
+      wildcard: true,
       cacheControl: false,
       setHeaders: (reply, filePath) => {
         if (filePath.includes(`${sep}assets${sep}`)) {

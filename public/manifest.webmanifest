@@ -1,0 +1,17 @@
+{
+  "name": "Dreal — Dream Journal",
+  "short_name": "Dreal",
+  "description": "A private, self-hosted dream journal with thoughtful statistics and opt-in sharing.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a1120",
+  "theme_color": "#0a1120",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

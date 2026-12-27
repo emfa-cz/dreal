@@ -31,8 +31,8 @@ on your own machine, serves its own web app, and never talks to anything else.
   tokens on every state-changing request, same-origin enforcement, login throttling and a
   strict Content-Security-Policy.
 - **Yours to keep** — export your whole journal as JSON or as readable Markdown at any time.
-- **An interface made for the small hours** — a nocturnal observatory look with a dark navy
-  default, a light paper mode, and six accent colours, remembered on your account.
+- **An interface made for the small hours** — a calm, flat look with a neutral dark theme by
+  default, a light theme, and six accent colours, remembered on your account.
 
 ![Insights](docs/insights.jpg)
 
@@ -172,6 +172,15 @@ tests/             Vitest suites (auth, dreams & sharing, admin & insights, stat
 The client is intentionally dependency-light: charts are hand-built SVG, styling is a small
 design-token layer on top of Tailwind, and the only content dependency is
 `react-markdown` + `remark-gfm`.
+
+The visual language is deliberately flat and quiet: neutral surfaces, hairline borders and a
+single accent colour instead of gradients, glow or glass. One small token layer drives both the
+dark and light themes and all six accents, and the UI stays in Manrope while only the written
+dream keeps its serif face.
+
+![Appearance settings](docs/appearance.jpg)
+
+![Dreal in the light theme](docs/overview-light.jpg)
 
 ---
 

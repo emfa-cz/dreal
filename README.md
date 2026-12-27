@@ -14,17 +14,22 @@ on your own machine, serves its own web app, and never talks to anything else.
 ## Highlights
 
 - **Rich dream entries** — title, Markdown body with a formatting toolbar and live preview,
-  date and optional time, up to five dream types, up to twelve tags, and a favourite star.
-- **Six 1–5 scales** — mood, sleep quality, dream clarity, realism, dream awareness and recall,
-  plus optional hours slept.
-- **A dedicated lucid layer** — lucidity and dream control scales, and short reality-check notes
-  that are collected into an insights panel so you can see which checks actually work for you.
+  date and time (filled in for you, still editable), up to five dream types including **Lucid**
+  and **False lucid**, up to twelve tags, and a favourite star. Line breaks are kept exactly as
+  you type them.
+- **Five 1–5 scales** — mood, sleep quality, dream clarity, realism and recall, plus optional
+  hours slept.
+- **A dedicated lucid layer** — lucidity and dream control scales, and a reality-check picker of
+  the checks people actually use (with a free-text option). Reality-check kinds are counted in the
+  insights panel so you can see which ones actually work for you.
 - **Insights that go somewhere** — trend lines with switchable metrics, weekday rhythm, a
   365-day heatmap, streaks, dream-type and rating distributions, top tags, reality checks,
   a full Pearson correlation matrix with plain-language highlights, and an explorable scatter plot.
 - **Sharing on your terms** — every dream is private by default. Share one dream with all
   members, or only the people you pick. Comments can be switched off per dream; readers can
   leave a single feeling and join the conversation when you allow it.
+- **Quiet for one, ready for many** — on a personal single-user instance the sharing surfaces stay
+  out of the way; invite someone and they come straight back.
 - **Multi-user with a real admin story** — one administrator account, single-use expiring
   invitation links, member management, forced sign-out on disable, password resets.
 - **Secure by construction** — scrypt password hashing, opaque server-side sessions, CSRF
@@ -175,8 +180,8 @@ design-token layer on top of Tailwind, and the only content dependency is
 
 The visual language is deliberately flat and quiet: neutral surfaces, hairline borders and a
 single accent colour instead of gradients, glow or glass. One small token layer drives both the
-dark and light themes and all six accents, and the UI stays in Manrope while only the written
-dream keeps its serif face.
+dark and light themes and all six accents, and the whole interface — the written dream included —
+stays in the same clean Manrope.
 
 ![Appearance settings](docs/appearance.jpg)
 
@@ -189,8 +194,11 @@ dream keeps its serif face.
 ### Dreams and the lucid layer
 
 Each dream stores a Markdown body plus structured ratings. Choosing the **Lucid** dream type
-unlocks lucidity and dream control (both 1–5) and a short reality-check note. Tags are
-normalised on the server — trimmed, lower-cased, de-duplicated, capped at twelve per dream.
+unlocks lucidity and dream control (both 1–5) and a reality check chosen from a short list of
+common checks — count your fingers, pinch your nose, re-read some text and so on — or described
+in your own words. The chosen kinds are tallied in the insights panel. The closely related
+**False lucid** type marks the nights you only thought you were lucid. Tags are normalised on the
+server — trimmed, lower-cased, de-duplicated, capped at twelve per dream.
 
 ### Sharing and permissions
 
@@ -253,7 +261,7 @@ All responses are JSON. Errors use a single envelope:
 
 | Method & path | Purpose |
 | --- | --- |
-| `GET /api/health`, `GET /api/meta` | Health probe and instance metadata (version, whether the first account exists). |
+| `GET /api/health`, `GET /api/meta` | Health probe and instance metadata (version, whether the first account exists, whether more than one member is present). |
 | `POST /api/auth/setup` | Create the first administrator (only on a fresh instance). |
 | `POST /api/auth/login`, `POST /api/auth/logout` | Start and end a session. |
 | `GET /api/auth/me` | Current user, preferences and a fresh CSRF token. |

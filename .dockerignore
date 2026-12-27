@@ -1,0 +1,28 @@
+# Dependencies and build output are produced inside the image
+node_modules
+dist
+coverage
+*.tsbuildinfo
+
+# Local database and environment files must never reach the image
+data
+*.db
+*.db-shm
+*.db-wal
+.env
+.env.*
+!.env.example
+
+# Repository metadata and editor noise
+.git
+.gitignore
+.github
+.idea
+.vscode
+*.log
+.DS_Store
+Thumbs.db
+Dockerfile
+compose.yaml
+.dockerignore
+README.md

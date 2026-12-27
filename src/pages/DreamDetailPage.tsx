@@ -574,7 +574,7 @@ export function DreamDetailPage() {
                             {comment.canDelete ? (
                               <button
                                 type="button"
-                                className="ml-auto grid h-7 w-7 place-items-center rounded-lg text-ink-4 transition-colors hover:bg-danger-soft hover:text-danger"
+                                className="ml-auto grid h-7 w-7 place-items-center rounded-lg text-ink-4 transition-colors hover:bg-[var(--danger-soft)] hover:text-danger"
                                 onClick={() => {
                                   setCommentDeleteError(null);
                                   setCommentToDelete(comment);

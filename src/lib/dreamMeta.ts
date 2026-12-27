@@ -104,6 +104,33 @@ export const DREAM_TYPE_META: Record<DreamType, DreamTypeMeta> = {
   },
 };
 
+/**
+ * The reality checks people actually use. Keeping them as a fixed set means
+ * the insights panel can count them meaningfully; "Other" lets anyone record
+ * something unusual in their own words.
+ */
+export const REALITY_CHECK_OPTIONS: readonly string[] = [
+  'Count your fingers',
+  'Look at your hands',
+  'Pinch your nose and try to breathe',
+  'Read some text twice',
+  'Check a clock or watch',
+  'Look in a mirror',
+  'Push a finger through your palm',
+  'Flip a light switch',
+  'Jump and try to float',
+  'Recall how you got here',
+  'Look at your phone',
+];
+
+export const REALITY_CHECK_OTHER = '__other__';
+
+const REALITY_CHECK_SET = new Set<string>(REALITY_CHECK_OPTIONS);
+
+export function isKnownRealityCheck(value: string | null | undefined): boolean {
+  return typeof value === 'string' && REALITY_CHECK_SET.has(value);
+}
+
 export const REACTION_ORDER: Reaction[] = ['heart', 'moon', 'star', 'hug', 'eyes'];
 
 export const REACTION_META: Record<Reaction, { label: string; icon: LucideIcon }> = {

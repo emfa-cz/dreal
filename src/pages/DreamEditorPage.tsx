@@ -27,11 +27,18 @@ import {
   countWordsClient,
   formatMediumDate,
   localIsoToday,
+  localTimeNow,
   normalizeTag,
   scaleLabel,
   type ScaleDefinition,
 } from '../lib/format';
-import { DREAM_TYPE_META, DREAM_TYPE_ORDER } from '../lib/dreamMeta';
+import {
+  DREAM_TYPE_META,
+  DREAM_TYPE_ORDER,
+  REALITY_CHECK_OPTIONS,
+  REALITY_CHECK_OTHER,
+  isKnownRealityCheck,
+} from '../lib/dreamMeta';
 import type {
   DirectoryUser,
   DreamDetail,
@@ -61,6 +68,7 @@ interface FormState {
   lucidity: number | null;
   control: number | null;
   realityCheck: string;
+  realityCheckOther: boolean;
   tags: string[];
   visibility: Visibility;
   selectedIds: string[];
@@ -78,7 +86,7 @@ function makeDefaultForm(prefs?: Partial<Preferences>): FormState {
   return {
     title: '',
     dreamDate: localIsoToday(),
-    dreamTime: '',
+    dreamTime: localTimeNow(),
     types: [],
     content: '',
     mood: 3,
@@ -90,6 +98,7 @@ function makeDefaultForm(prefs?: Partial<Preferences>): FormState {
     lucidity: null,
     control: null,
     realityCheck: '',
+    realityCheckOther: false,
     tags: [],
     visibility: defaultVisibility,
     selectedIds,
@@ -114,6 +123,8 @@ function dreamToForm(dream: DreamDetail): FormState {
     lucidity: dream.lucidity,
     control: dream.control,
     realityCheck: dream.realityCheck ?? '',
+    realityCheckOther:
+      dream.realityCheck !== null && dream.realityCheck !== '' && !isKnownRealityCheck(dream.realityCheck),
     tags: dream.tags.map((tag) => tag.name),
     visibility: dream.visibility,
     selectedIds: dream.shares.map((person) => person.id),
@@ -189,6 +200,8 @@ function sanitizeDraft(raw: string, base: FormState): FormState | null {
     control: isLucid ? (nullableScale(data.control, base.control) ?? 3) : nullableScale(data.control, base.control),
     realityCheck:
       typeof data.realityCheck === 'string' ? data.realityCheck.slice(0, 80) : base.realityCheck,
+    realityCheckOther:
+      typeof data.realityCheckOther === 'boolean' ? data.realityCheckOther : base.realityCheckOther,
     tags,
     visibility,
     selectedIds: Array.isArray(data.selectedIds)
@@ -1122,25 +1135,62 @@ export function DreamEditorPage() {
                   />
                 </div>
 
-                <label className="field">
-                  <span className="field-label">
+                <div className="field">
+                  <label className="field-label" htmlFor="reality-check">
                     Reality check <span className="optional">optional</span>
-                  </span>
-                  <input
-                    className="input input-sm"
+                  </label>
+                  <select
+                    id="reality-check"
+                    className="select input-sm"
                     name="realityCheck"
-                    value={form.realityCheck}
-                    onChange={(event) => update('realityCheck', event.target.value)}
-                    maxLength={80}
-                    placeholder="e.g. counted fingers, read a sign…"
+                    value={
+                      form.realityCheckOther
+                        ? REALITY_CHECK_OTHER
+                        : isKnownRealityCheck(form.realityCheck)
+                          ? form.realityCheck
+                          : ''
+                    }
+                    onChange={(event) => {
+                      const value = event.target.value;
+                      setForm((current) =>
+                        value === REALITY_CHECK_OTHER
+                          ? { ...current, realityCheckOther: true }
+                          : { ...current, realityCheckOther: false, realityCheck: value },
+                      );
+                      clearError('realityCheck');
+                    }}
                     aria-invalid={errors.realityCheck ? true : undefined}
-                  />
+                  >
+                    <option value="">No reality check</option>
+                    {REALITY_CHECK_OPTIONS.map((check) => (
+                      <option key={check} value={check}>
+                        {check}
+                      </option>
+                    ))}
+                    <option value={REALITY_CHECK_OTHER}>Something else…</option>
+                  </select>
+                  {form.realityCheckOther ? (
+                    <input
+                      className="input input-sm mt-2"
+                      name="realityCheckCustom"
+                      value={form.realityCheck}
+                      onChange={(event) => update('realityCheck', event.target.value)}
+                      maxLength={80}
+                      placeholder="Describe the check in a few words…"
+                      aria-label="Custom reality check"
+                      aria-invalid={errors.realityCheck ? true : undefined}
+                      autoFocus
+                    />
+                  ) : null}
                   {errors.realityCheck ? (
                     <span className="field-error">{errors.realityCheck}</span>
                   ) : (
-                    <span className="field-hint">What made you realise it was a dream?</span>
+                    <span className="field-hint">
+                      Pick the check you used — these feed your reality-check stats. Choose “Something
+                      else…” to describe your own.
+                    </span>
                   )}
-                </label>
+                </div>
               </section>
             ) : (
               <div className="callout">

@@ -19,6 +19,11 @@ export function localIsoToday(): string {
   return localIso(new Date());
 }
 
+export function localTimeNow(): string {
+  const now = new Date();
+  return `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+}
+
 export function formatLongDate(iso: string): string {
   return new Intl.DateTimeFormat('en-US', {
     weekday: 'long',

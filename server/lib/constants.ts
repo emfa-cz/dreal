@@ -5,6 +5,7 @@ export const DREAM_TYPES = [
   'ordinary',
   'vivid',
   'lucid',
+  'false_lucid',
   'recurring',
   'nightmare',
   'sleep_paralysis',

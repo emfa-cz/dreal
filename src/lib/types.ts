@@ -2,6 +2,7 @@ export type DreamType =
   | 'ordinary'
   | 'vivid'
   | 'lucid'
+  | 'false_lucid'
   | 'recurring'
   | 'nightmare'
   | 'sleep_paralysis'

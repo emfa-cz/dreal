@@ -1,4 +1,5 @@
 import {
+  CircleHelp,
   Cloud,
   Compass,
   Eye,
@@ -31,6 +32,7 @@ export const DREAM_TYPE_ORDER: DreamType[] = [
   'ordinary',
   'vivid',
   'lucid',
+  'false_lucid',
   'recurring',
   'nightmare',
   'sleep_paralysis',
@@ -57,6 +59,12 @@ export const DREAM_TYPE_META: Record<DreamType, DreamTypeMeta> = {
     description: 'You realised you were dreaming while inside it.',
     icon: Compass,
     tone: 'tone-lucid',
+  },
+  false_lucid: {
+    label: 'False lucid',
+    description: 'You believed you were lucid, but had little real control.',
+    icon: CircleHelp,
+    tone: 'tone-neutral',
   },
   recurring: {
     label: 'Recurring',

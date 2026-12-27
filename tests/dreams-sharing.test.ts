@@ -137,6 +137,19 @@ describe('dream validation and lifecycle', () => {
     expect(plain.dreamTime).toBeNull();
     expect(plain.sleepHours).toBeNull();
 
+    // False lucid is a distinct type and never unlocks the lucid-only layer.
+    const falseLucid = await createDream(alice, {
+      title: 'Almost lucid',
+      types: ['false_lucid'],
+      lucidity: 2,
+      control: 2,
+      realityCheck: 'Hands',
+    });
+    expect(falseLucid.types).toEqual(['false_lucid']);
+    expect(falseLucid.lucidity).toBeNull();
+    expect(falseLucid.control).toBeNull();
+    expect(falseLucid.realityCheck).toBeNull();
+
     // Lucid defaults for missing control values.
     const lucid = await createDream(alice, {
       title: 'Lucid defaults',
